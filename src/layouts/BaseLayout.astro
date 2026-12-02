@@ -187,7 +187,12 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(`${h
 						<p class="text-small text-body-light uppercase tracking-widest mb-4">Connect</p>
 						<div class="flex flex-col gap-2">
 							{footerLinks.connect.map((link) => (
-								<a href={link.href} class="text-body text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">{link.label}</a>
+								<a
+									href={link.href}
+									target={link.external ? '_blank' : undefined}
+									rel={link.external ? 'noopener noreferrer' : undefined}
+									class="text-body text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer"
+								>{link.label}{link.external && <span class="sr-only"> (opens in a new tab)</span>}</a>
 							))}
 						</div>
 					</nav>

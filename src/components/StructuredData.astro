@@ -1,5 +1,6 @@
 ---
 import { practices, nonprofitOffering } from '../data/practices'
+import { linkedinUrl } from '../data/site'
 
 export interface Props {
   type?: 'organization' | 'blog'
@@ -42,6 +43,7 @@ const organizationSchema = {
     "name": "Chris Smith",
     "jobTitle": "Founder & Operating Partner",
     "url": `${siteUrl}/about`,
+    "sameAs": [linkedinUrl],
     "description": "Founder of Start & Scale. 15+ years of operating experience in enterprise sales, commercial leadership and business operations, including roles at WeWork, CloudKitchens and Apple. Chief Advancement Officer of the Thomas E. Smith Foundation.",
     "alumniOf": [
       {
@@ -76,7 +78,8 @@ const blogSchema = blogTitle ? {
   "author": {
     "@type": "Person",
     "name": blogAuthor,
-    "url": `${siteUrl}/about`
+    "url": `${siteUrl}/about`,
+    ...(blogAuthor === 'Chris Smith' ? { "sameAs": [linkedinUrl] } : {})
   },
   "publisher": {
     "@type": "Organization",

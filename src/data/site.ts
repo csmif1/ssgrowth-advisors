@@ -2,9 +2,14 @@
 
 export const calendlyUrl = 'https://calendly.com/chris-ssgrowthadvisors/'
 
+// Chris Smith's LinkedIn profile. Linked from the About founder section, the footer and the structured data.
+export const linkedinUrl = 'https://www.linkedin.com/in/chrisksmith/'
+
 export interface NavLink {
 	href: string
 	label: string
+	// Opens in a new tab and is announced as such.
+	external?: boolean
 }
 
 // Display labels changed in the December 2026 update. The URLs did not:
@@ -31,6 +36,7 @@ export const footerLinks: { navigate: NavLink[]; connect: NavLink[] } = {
 		{ href: '/blog', label: 'Insights' },
 		{ href: '/resources', label: 'Resources' },
 		{ href: '/contact', label: 'Contact' },
+		{ href: linkedinUrl, label: 'LinkedIn', external: true },
 	],
 }
 
