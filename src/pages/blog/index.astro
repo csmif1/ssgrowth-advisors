@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import StructuredData from '../../components/StructuredData.astro'
+import CtaBlock from '../../components/CtaBlock.astro'
 import { getCollection } from 'astro:content'
 
 const posts = (await getCollection('blog')).sort(
@@ -14,13 +15,13 @@ function readingTime(body: string): string {
 }
 
 function formatDate(date: Date): string {
-	return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+	return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
 }
 ---
 
 <BaseLayout
-	title="Blog | Start & Scale"
-	description="Practical writing on revenue, brand, operations, and growth for founders and operators. No theory. No fluff."
+	title="Insights | Start & Scale"
+	description="Our perspective on revenue, operations, AI and technology, written from operating experience for founders, business owners and leadership teams."
 	canonical="/blog"
 >
 	<StructuredData type="organization" />
@@ -32,7 +33,7 @@ function formatDate(date: Date): string {
 						On the Record.
 					</h1>
 					<p class="text-body-lg text-body-light mt-6 max-w-2xl">
-						Our perspective on all things revenue, brand, operations, talent, AI, and technology.
+						Insights from Start & Scale on revenue, brand, operations, talent, AI and technology.
 					</p>
 				</div>
 			</section>
@@ -55,19 +56,8 @@ function formatDate(date: Date): string {
 				</div>
 			</section>
 
-			<!-- CTA Block -->
-			<section class="bg-dark py-16 sm:py-20 lg:py-24">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8 text-center">
-					<h2 class="font-display text-white text-h2 lg:text-[3rem] lg:leading-[1.1]">Want to talk through any of this?</h2>
-					<p class="text-body-lg text-body-light mt-4 max-w-xl mx-auto">30 minutes. We'll listen to where you are and tell you what we'd do differently.</p>
-					<div class="mt-10 flex flex-wrap justify-center gap-4 items-center">
-						<a href="https://calendly.com/chris-ssgrowthadvisors/" target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block">
-							Book a Call
-						</a>
-						<a href="/contact" class="text-body-light text-btn hover:text-white transition-colors duration-150 cursor-pointer inline-block py-3.5">
-							Or send a message &rarr;
-						</a>
-					</div>
-				</div>
-			</section>
+	<CtaBlock
+		heading="Want to talk through any of this?"
+		body="A 30-minute conversation. We'll listen to where you are and tell you what we'd do differently."
+	/>
 </BaseLayout>

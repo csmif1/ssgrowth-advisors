@@ -2,91 +2,167 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import StructuredData from '../components/StructuredData.astro'
 import CompanyShowcase from '../components/CompanyShowcase.astro'
+import CtaBlock from '../components/CtaBlock.astro'
+
+// Chris Smith's own roles, newest first. Each result belongs to the role and
+// company named beside it. None of them is a Start & Scale client result.
+// Companies from the combined list that are not his roles do not appear here.
+const roles: { company: string; when: string; role?: string; body?: string }[] = [
+	{
+		company: 'Thomas E. Smith Foundation',
+		role: 'Chief Advancement Officer',
+		when: 'Executive role',
+		body: 'Leads operations, fundraising and technology for a national nonprofit with programs in more than 26 states. Led the Salesforce NPSP implementation with an implementation partner, and now runs and extends it in-house.',
+	},
+	{
+		company: 'TrustFlow360',
+		role: 'Founder',
+		when: 'Current venture',
+		body: 'Built trust administration software with AI-assisted development. Initial client onboarding is underway.',
+	},
+	{
+		company: 'Opensignal',
+		role: 'Senior Director of Business Development',
+		when: 'Boston, MA · 2023–2024',
+		body: 'Ran full-cycle sales of network intelligence analytics to C-level stakeholders at Tier 2 telecom providers, generating $5M in new business pipeline, and worked with the C-suite to align Marketing, Product and Client Services on GTM strategy.',
+	},
+	{
+		company: 'Allwhere',
+		role: 'Head of Sales & Partnerships',
+		when: 'Prior role',
+		body: 'Built the go-to-market strategy for a stealth-stage launch and generated 50% of company revenue in the first 6 months.',
+	},
+	{
+		company: 'CloudKitchens',
+		role: 'Northeast business unit launch',
+		when: 'Prior role',
+		body: 'Stood up the Northeast business unit: 9 markets and a 42-person revenue team in 8 months, at 120%+ of plan.',
+	},
+	{
+		company: 'WeWork',
+		role: 'Community Manager to Regional Sales Director, Northeast US & Canada',
+		when: 'Prior role',
+		body: 'Promoted four times as WeWork grew from 10 to 800+ locations. Led the regional sales team that grew ARR from $20M to $120M in 24 months across 21 locations, and led 7 market launches.',
+	},
+	{
+		company: 'Apple',
+		role: 'Team Lead, Apple Retail',
+		when: 'Prior role',
+		body: 'Chris delivered $7M over 12 quarters, ranking in the top 1% globally. Also led 15 Business Specialists serving 175 business accounts.',
+	},
+]
 ---
 
 <BaseLayout
 	title="About | Start & Scale"
-	description="Operating partners who've done the work, not studied it. Our advisors have operated at every stage, from pre-revenue to over $1B in ARR."
+	description="Start & Scale is an operator-led growth, operations and technology advisory practice founded by Chris Smith, with experience from WeWork, CloudKitchens and Apple."
 	canonical="/about"
 >
 	<StructuredData type="organization" />
 
 	<!-- Hero -->
-			<section class="bg-dark pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-48 lg:pb-28">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8">
-					<h1 class="font-display text-white text-h1 lg:text-[3.75rem] lg:leading-[1.05] max-w-4xl">
-						We've built companies that most people read about.
-					</h1>
-					<p class="text-body-lg text-body-light mt-6 max-w-2xl">
-						Start & Scale is an operating partner that meets founders and leadership teams where they are. Our advisors have launched markets, closed $100M+ in enterprise deals, built teams from zero, and kept execution moving across orgs that didn't report to them. Now we do that work alongside our clients.
+	<section class="bg-dark pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-48 lg:pb-28">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<h1 class="font-display text-white text-h1 lg:text-[3.75rem] lg:leading-[1.05] max-w-4xl">
+				We've operated inside companies most people only read about.
+			</h1>
+			<p class="text-body-lg text-body-light mt-6 max-w-2xl">
+				Start & Scale works alongside founders, business owners and leadership teams on growth, operations and technology.
+			</p>
+		</div>
+	</section>
+
+	<!-- Founder -->
+	<section class="bg-background py-12 sm:py-16 lg:py-20" aria-labelledby="founder-heading">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+				<div class="lg:col-span-5">
+					<h2 id="founder-heading" class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Chris Smith</h2>
+					<p class="text-small text-accent-hover uppercase tracking-widest mt-3">Founder & Operating Partner</p>
+				</div>
+				<div class="lg:col-span-7 space-y-4">
+					<p class="text-body-lg text-body">
+						I've spent the better part of my career working inside founder-led businesses at various stages of growth, from early-stage companies to businesses scaling globally.
+					</p>
+					<p class="text-body-lg text-body">
+						My background is primarily in enterprise sales, commercial leadership and business operations. Over time, my responsibilities and interests have expanded into entrepreneurship, technology and building the infrastructure businesses need to grow.
+					</p>
+					<p class="text-body-lg text-body">
+						More recently, AI has fundamentally changed what I've been able to execute on personally, including developing a software platform for the trust administration industry and implementing technology across nonprofit operations.
+					</p>
+					<p class="text-body-lg text-body">
+						I founded Start & Scale to bring these experiences together and work alongside business owners and leadership teams to help solve problems, improve operations and grow their businesses.
+					</p>
+					<p class="text-body-lg text-body">
+						I'm based in Greater Boston, MA.
 					</p>
 				</div>
-			</section>
+			</div>
+		</div>
+	</section>
 
-			<!-- Track Record -->
-			<section class="bg-background pt-12 sm:pt-16 lg:pt-20" aria-labelledby="track-record-heading">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8 pb-12 sm:pb-16 lg:pb-20">
-					<h2 id="track-record-heading" class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Our track record</h2>
-					<p class="text-body-lg text-body mt-4 max-w-3xl">Startups, nonprofits, and Fortune 50 companies all run into the same problem: the business moves faster than its systems. Our advisors have seen it from every side, building and scaling founder-led organizations and operating inside some of the world's most valuable companies.</p>
-					<p class="text-body-lg text-body mt-4 max-w-3xl">We partner with founders and leadership teams to diagnose what's holding the business back, co-create the strategy and tactics, and translate the plan into measurable growth.</p>
+	<!-- Chris's roles, then the combined company list -->
+	<section class="bg-surface pt-12 sm:pt-16 lg:pt-20" aria-labelledby="track-record-heading">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8 pb-12 sm:pb-16 lg:pb-20">
+			<h2 id="track-record-heading" class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Track record</h2>
+			<p class="text-body-lg text-body mt-4 max-w-3xl">
+				Each result belongs to the role beside it and the teams Chris led there.
+			</p>
+
+			<ol role="list" class="mt-10 max-w-3xl border-l border-border">
+				{roles.map((item) => (
+					<li class="relative pl-6 sm:pl-8 pb-8 last:pb-0">
+						<span class="absolute -left-[5px] top-2 size-[9px] rounded-full bg-accent" aria-hidden="true"></span>
+						<p class="text-small text-body uppercase tracking-wider">{item.when}</p>
+						<h3 class="font-display text-headline text-h4 mt-1">{item.company}</h3>
+						{item.role && <p class="text-body text-headline font-semibold mt-1">{item.role}</p>}
+						{item.body && <p class="text-body text-body mt-2">{item.body}</p>}
+					</li>
+				))}
+			</ol>
+
+			<p class="text-body text-body mt-10 max-w-3xl">
+				Start & Scale is led by Chris. Some engagements include other advisors, each with an operating background of their own.
+			</p>
+		</div>
+		<CompanyShowcase />
+	</section>
+
+	<!-- Why work with us -->
+	<section class="bg-surface py-12 sm:py-16 lg:py-20">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<h2 class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Why work with us</h2>
+
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-10">
+				<!-- Differentiator 1 -->
+				<div class="bg-background p-6 lg:p-8 rounded">
+					<h3 class="font-display text-headline text-h4">We lead across functions without direct authority.</h3>
+					<p class="text-body text-body mt-4">
+						Most problems cut across sales, marketing, operations and customer success. We bring clarity, drive accountability and keep execution moving with teams that don't report to us.
+					</p>
 				</div>
-				<CompanyShowcase />
-			</section>
 
-			<!-- Why Work With Me -->
-			<section class="bg-surface py-12 sm:py-16 lg:py-20">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8">
-					<h2 class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Why work with us</h2>
-
-					<div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-10">
-						<!-- Differentiator 1 -->
-						<div class="bg-background p-6 lg:p-8 rounded">
-							<h3 class="font-display text-headline text-h4">We've operated inside hypergrowth, not studied it.</h3>
-							<p class="text-body text-body mt-4">
-								Most consultants know hypergrowth from case studies. We know it from the org chart that changed monthly, the systems that broke under load, and the timelines that got cut in half on a Thursday. Our advisors have operated at every stage, from pre-revenue to over $1B in ARR. We know what breaks at each one, and what to build before it does.
-							</p>
-						</div>
-
-						<!-- Differentiator 2 -->
-						<div class="bg-background p-6 lg:p-8 rounded">
-							<h3 class="font-display text-headline text-h4">We lead across functions without direct authority.</h3>
-							<p class="text-body text-body mt-4">
-								Same pattern at every engagement: walk into a cross-functional problem across sales, marketing, ops, and CS. Impose clarity. Drive accountability. Keep execution moving, usually with teams that don't report to us. Founders need this constantly and struggle to hire for it.
-							</p>
-						</div>
-
-						<!-- Differentiator 3 -->
-						<div class="bg-background p-6 lg:p-8 rounded">
-							<h3 class="font-display text-headline text-h4">We write the story your team can tell.</h3>
-							<p class="text-body text-body mt-4">
-								Positioning usually gets written in a conference room and rarely survives the first sales call. Ours starts in front of the people you need to convince, whether that's a buyer, a donor or a board. We listen for what lands, cut what stalls, and hand your team language they'll actually use.
-							</p>
-						</div>
-
-						<!-- Differentiator 4 -->
-						<div class="bg-background p-6 lg:p-8 rounded">
-							<h3 class="font-display text-headline text-h4">We build the technology ourselves.</h3>
-							<p class="text-body text-body mt-4">
-								We built a full-stack SaaS platform end-to-end: React, TypeScript, Supabase, 23 Edge Functions, AI document processing. We configure Salesforce, deploy marketing automation, and ship production code. When we recommend a system, we can implement it. No handoff to another vendor. No six-month integration project.
-							</p>
-						</div>
-					</div>
+				<!-- Differentiator 2 -->
+				<div class="bg-background p-6 lg:p-8 rounded">
+					<h3 class="font-display text-headline text-h4">We write the story your team can tell.</h3>
+					<p class="text-body text-body mt-4">
+						Our positioning starts in front of the people you need to convince: buyers, donors, boards. We keep what lands, cut what stalls and hand your team language they'll use.
+					</p>
 				</div>
-			</section>
 
-			<!-- CTA Block -->
-			<section class="bg-dark py-16 sm:py-20 lg:py-24">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8 text-center">
-					<h2 class="font-display text-white text-h2 lg:text-[3rem] lg:leading-[1.1]">Curious whether we'd be a fit?</h2>
-					<p class="text-body-lg text-body-light mt-4 max-w-xl mx-auto">30 minutes. No pitch, no deck. Just a conversation about where you are and what might move the needle.</p>
-					<div class="mt-10 flex flex-wrap justify-center gap-4 items-center">
-						<a href="https://calendly.com/chris-ssgrowthadvisors/" target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block">
-							Book a Call
-						</a>
-						<a href="/contact" class="text-body-light text-btn hover:text-white transition-colors duration-150 cursor-pointer inline-block py-3.5">
-							Or send a message &rarr;
-						</a>
-					</div>
+				<!-- Differentiator 3 -->
+				<div class="bg-background p-6 lg:p-8 rounded">
+					<h3 class="font-display text-headline text-h4">We take part in the implementation.</h3>
+					<p class="text-body text-body mt-4">
+						We configure CRM and marketing automation ourselves and build software using AI-assisted development, so when we recommend a system we can help put it in place.
+					</p>
 				</div>
-			</section>
+			</div>
+		</div>
+	</section>
+
+	<CtaBlock
+		heading="Curious whether we'd be a fit?"
+		body="30 minutes. No pitch, no deck."
+	/>
 </BaseLayout>

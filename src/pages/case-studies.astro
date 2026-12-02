@@ -1,216 +1,225 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import StructuredData from '../components/StructuredData.astro'
+import CtaBlock from '../components/CtaBlock.astro'
+import { workTypes } from '../data/site'
+
+const tagClass = 'text-small text-body bg-surface px-3 py-1 rounded'
+const outcomeClass = 'text-body text-body pl-4 border-l-2 border-accent'
 ---
 
 <BaseLayout
-	title="Case Studies | Start & Scale"
-	description="Real outcomes from real engagements. Revenue builds, brand refreshes, tech modernization, and platform development for founder-led companies and nonprofits."
+	title="Selected Work & Operating Experience | Start & Scale"
+	description="Client engagements, founder-led ventures and operating roles behind Start & Scale, including TrustFlow360. Each example is labeled for what it is."
 	canonical="/case-studies"
 >
 	<StructuredData type="organization" />
 
 	<!-- Hero -->
-			<section class="bg-dark pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-48 lg:pb-28">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8">
-					<h1 class="font-display text-white text-h1 lg:text-[3.75rem] lg:leading-[1.05] max-w-4xl">
-						The work.
-					</h1>
-					<p class="text-body-lg text-body-light mt-6 max-w-2xl">
-						Every engagement starts when an organization outgrows what got it here. We partner with its leaders to understand where things stand and where they want to go, then build the plan to get there together.
-					</p>
-				</div>
-			</section>
+	<section class="bg-dark pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-48 lg:pb-28">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<h1 class="font-display text-white text-h1 lg:text-[3.75rem] lg:leading-[1.05] max-w-4xl">
+				Selected Work & Operating Experience
+			</h1>
+			<p class="text-body-lg text-body-light mt-6 max-w-2xl">
+				Client engagements, ventures we founded and executive roles. Each example is labeled.
+			</p>
+		</div>
+	</section>
 
-			<!-- Case Study 1: Legal-Tech SaaS Platform -->
-			<section id="legal-tech-saas" class="bg-background py-12 sm:py-16 lg:py-20">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8">
-					<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-						<div class="lg:col-span-4">
-							<p class="text-small text-accent-hover uppercase tracking-widest mb-2">Legal-Tech SaaS Platform</p>
-							<p class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none">23</p>
-							<p class="text-small text-body mt-1">Edge Functions, one engineer</p>
-							<div class="mt-6 flex flex-wrap gap-2">
-								<span class="text-small text-body bg-surface px-3 py-1 rounded">Operations & Systems</span>
-								<span class="text-small text-body bg-surface px-3 py-1 rounded">AI & Technology</span>
-							</div>
+	<!-- 1: TrustFlow360 (founder-led venture) -->
+	<section id="legal-tech-saas" class="bg-background py-12 sm:py-16 lg:py-20">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+				<div class="lg:col-span-4">
+					<p class="text-small text-accent-hover uppercase tracking-widest mb-2">{workTypes.venture}</p>
+					<h2 class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">TrustFlow360</h2>
+					<dl class="mt-6 space-y-4">
+						<div>
+							<dt class="text-small text-body uppercase tracking-wider">Industry</dt>
+							<dd class="text-body text-headline font-semibold mt-1">Legal & Financial Services</dd>
 						</div>
-						<div class="lg:col-span-8">
-							<h2 class="font-display text-headline text-h3">Full-stack platform build in a complex regulatory domain</h2>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Challenge</h3>
-								<p class="text-body text-body mt-3">
-									A complex regulatory domain (irrevocable life insurance trust administration) needed an end-to-end software platform. No existing product served the market. The build required document processing, compliance workflows, role-based access, and AI integration. There was no engineering team.
-								</p>
-							</div>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Approach</h3>
-								<p class="text-body text-body mt-3">
-									Designed and built the entire platform: React frontend, TypeScript backend, Supabase database and auth, 23 Supabase Edge Functions, AI document processing via Gemini, automated PDF generation, and a full role-based permission system.
-								</p>
-							</div>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Outcomes</h3>
-								<ul class="mt-3 space-y-2">
-									<li class="text-body text-body pl-4 border-l-2 border-accent">V1 shipped: end-to-end tested, production-ready</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">23 Edge Functions handling business logic, document processing, and integrations</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">AI-powered document intake and data extraction</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Full authentication and role-based access control</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Zero external engineering resources</li>
-								</ul>
-							</div>
+						<div>
+							<dt class="text-small text-body uppercase tracking-wider">Status</dt>
+							<dd class="text-body text-headline font-semibold mt-1">Platform developed; initial client onboarding underway.</dd>
 						</div>
+					</dl>
+					<div class="mt-6 flex flex-wrap gap-2">
+						<span class={tagClass}>Operations & Systems</span>
+						<span class={tagClass}>AI & Technology</span>
 					</div>
 				</div>
-			</section>
-
-			<!-- Divider -->
-			<div class="max-w-6xl mx-auto px-5 sm:px-8"><hr class="border-border" /></div>
-
-			<!-- Case Study 2: Local Nonprofit -->
-			<section id="local-nonprofit" class="bg-background py-12 sm:py-16 lg:py-20">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8">
-					<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-						<div class="lg:col-span-4">
-							<p class="text-small text-accent-hover uppercase tracking-widest mb-2">Local Nonprofit</p>
-							<p class="font-display text-accent text-stat lg:text-[3rem] lg:leading-none">2021→2026</p>
-							<p class="text-small text-body mt-1">brand and site, refreshed</p>
-							<div class="mt-6 flex flex-wrap gap-2">
-								<span class="text-small text-body bg-surface px-3 py-1 rounded">Brand & Communications</span>
-								<span class="text-small text-body bg-surface px-3 py-1 rounded">Operations & Systems</span>
-							</div>
-						</div>
-						<div class="lg:col-span-8">
-							<h2 class="font-display text-headline text-h3">Brand refresh and website rebuild for a volunteer-powered community organization</h2>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Challenge</h3>
-								<p class="text-body text-body mt-3">
-									A Massachusetts nonprofit connecting volunteers with local programs, from meal delivery to an annual holiday gift drive, had outgrown its 2021 brand and Wix site. Both were tired, not broken. A new strategic plan had sharpened the messaging, but the site couldn't carry it, and the holiday drive ran on a separate site of its own.
-								</p>
-							</div>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Approach</h3>
-								<p class="text-body text-body mt-3">
-									Partnered with an independent designer on the brand refresh, then built the new palette, type, and logos into the site's theme. Rebuilt the site from Wix to WordPress, with every program on one consistent page structure. Brought the holiday wish-list drive onto the main site as a custom plugin. Wrote the search and AI discovery brief, the donor segmentation strategy, and the volunteer messaging strategy.
-								</p>
-							</div>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Outcomes</h3>
-								<ul class="mt-3 space-y-2">
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Refreshed brand built into the site, with the brand orange adjusted to meet accessibility contrast standards</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">New site live October 12, 2026</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Holiday wish-list drive running on the organization's own site for the 2026 season</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Search, donor, and volunteer communications strategies in the team's hands</li>
-								</ul>
-							</div>
-						</div>
+				<div class="lg:col-span-8">
+					<p class="font-display text-headline text-h3">Software for irrevocable life insurance trust administration</p>
+					<div class="mt-8">
+						<h3 class="font-display text-headline text-h4">Challenge</h3>
+						<p class="text-body text-body mt-3">
+							Through working with an established trust administration firm managing approximately 800 matters, we identified an opportunity to address the manual processes behind administering irrevocable life insurance trusts (ILITs): document processing, beneficiary notifications, premium tracking and ongoing administration.
+						</p>
+					</div>
+					<div class="mt-8">
+						<h3 class="font-display text-headline text-h4">What we built</h3>
+						<ul class="mt-3 space-y-2">
+							<li class={outcomeClass}>Document processing: intake of trust and policy documents with AI-assisted data extraction</li>
+							<li class={outcomeClass}>Matter management: trust, policy and beneficiary records in one application</li>
+							<li class={outcomeClass}>Notification workflows: beneficiary notices generated, sent and tracked through acknowledgement</li>
+							<li class={outcomeClass}>Premium tracking: premium and gift records, payment reminders and deadline alerts</li>
+							<li class={outcomeClass}>Administration: generated letters, task assignment, an exportable audit trail and role-based access controls</li>
+						</ul>
+						<p class="text-body text-body mt-4">
+							Chris Smith, our founder, developed the platform. His background is in sales and operations, not software engineering. TrustFlow360 is an example of how business and domain expertise, combined with AI-assisted development, can enable an entrepreneur to build specialized software around a complex business problem.
+						</p>
 					</div>
 				</div>
-			</section>
+			</div>
+		</div>
+	</section>
 
-			<!-- Divider -->
-			<div class="max-w-6xl mx-auto px-5 sm:px-8"><hr class="border-border" /></div>
+	<!-- Divider -->
+	<div class="max-w-6xl mx-auto px-5 sm:px-8"><hr class="border-border" /></div>
 
-			<!-- Case Study 3: National Nonprofit -->
-			<section id="national-nonprofit" class="bg-background py-12 sm:py-16 lg:py-20">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8">
-					<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-						<div class="lg:col-span-4">
-							<p class="text-small text-accent-hover uppercase tracking-widest mb-2">National Nonprofit</p>
-							<p class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none">29</p>
-							<p class="text-small text-body mt-1">states, one system</p>
-							<div class="mt-6 flex flex-wrap gap-2">
-								<span class="text-small text-body bg-surface px-3 py-1 rounded">Operations & Systems</span>
-								<span class="text-small text-body bg-surface px-3 py-1 rounded">Fundraising</span>
-								<span class="text-small text-body bg-surface px-3 py-1 rounded">Brand & Communications</span>
-							</div>
-						</div>
-						<div class="lg:col-span-8">
-							<h2 class="font-display text-headline text-h3">Fundraising & technology modernization for a 15-year-old organization</h2>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Challenge</h3>
-								<p class="text-body text-body mt-3">
-									A national nonprofit had grown to operate across 29 states, but its infrastructure hadn't kept pace. Donor data lived in spreadsheets and inboxes. The team ran fundraising by hand. There was no centralized system for tracking relationships, campaigns, or outcomes.
-								</p>
-							</div>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Approach</h3>
-								<p class="text-body text-body mt-3">
-									Implemented Salesforce NPSP as the central donor management platform. Built email campaigns in Salesforce Marketing Cloud. Integrated GA4 and Givebutter for digital fundraising tracking. Developed grant writing processes and a donor stewardship strategy that connected online engagement to offline relationship management.
-								</p>
-							</div>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Outcomes</h3>
-								<ul class="mt-3 space-y-2">
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Centralized donor data for a 29-state operation into a single CRM</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Launched first digital fundraising campaigns with end-to-end tracking</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Connected marketing analytics (GA4) to donor management (Salesforce)</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Built repeatable grant writing and stewardship workflows</li>
-								</ul>
-							</div>
-						</div>
+	<!-- 2: Community Nonprofit (client engagement). The second id keeps links to the old anchor working. -->
+	<section id="community-nonprofit" class="bg-background py-12 sm:py-16 lg:py-20">
+		<span id="local-nonprofit"></span>
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+				<div class="lg:col-span-4">
+					<p class="text-small text-accent-hover uppercase tracking-widest mb-2">{workTypes.client}</p>
+					<h2 class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Community Nonprofit</h2>
+					<p class="font-display text-accent text-stat lg:text-[3rem] lg:leading-none mt-6">2021→2026</p>
+					<p class="text-small text-body mt-1">brand and site, refreshed</p>
+					<div class="mt-6 flex flex-wrap gap-2">
+						<span class={tagClass}>Nonprofit Growth & Operations</span>
+						<span class={tagClass}>Revenue & Growth</span>
+						<span class={tagClass}>Operations & Systems</span>
 					</div>
 				</div>
-			</section>
-
-			<!-- Divider -->
-			<div class="max-w-6xl mx-auto px-5 sm:px-8"><hr class="border-border" /></div>
-
-			<!-- Case Study 4: Off-Grid Education Startup -->
-			<section id="off-grid-education" class="bg-background py-12 sm:py-16 lg:py-20">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8">
-					<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-						<div class="lg:col-span-4">
-							<p class="text-small text-accent-hover uppercase tracking-widest mb-2">Off-Grid Education Startup</p>
-							<p class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none">0→1</p>
-							<p class="text-small text-body mt-1">market-ready</p>
-							<div class="mt-6 flex flex-wrap gap-2">
-								<span class="text-small text-body bg-surface px-3 py-1 rounded">Revenue & GTM</span>
-								<span class="text-small text-body bg-surface px-3 py-1 rounded">AI & Technology</span>
-								<span class="text-small text-body bg-surface px-3 py-1 rounded">Brand & Communications</span>
-							</div>
-						</div>
-						<div class="lg:col-span-8">
-							<h2 class="font-display text-headline text-h3">GTM and content strategy for a new entrant in a niche market</h2>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Challenge</h3>
-								<p class="text-body text-body mt-3">
-									A new company entering the outdoor education and preparedness space had no audience, no brand presence, and no revenue infrastructure. The founder had deep subject-matter expertise but no GTM playbook.
-								</p>
-							</div>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Approach</h3>
-								<p class="text-body text-body mt-3">
-									Defined brand positioning and competitive differentiation. Built the content strategy and editorial calendar. Configured AI-powered marketing agents for content production. Developed the pricing model and validated it against the market.
-								</p>
-							</div>
-							<div class="mt-8">
-								<h3 class="font-display text-headline text-h4">Outcomes</h3>
-								<ul class="mt-3 space-y-2">
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Complete marketing infrastructure built from scratch</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Brand voice and positioning defined, content calendar populated</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">AI marketing agents configured and producing content</li>
-									<li class="text-body text-body pl-4 border-l-2 border-accent">Pricing model validated and launched</li>
-								</ul>
-							</div>
-						</div>
+				<div class="lg:col-span-8">
+					<p class="font-display text-headline text-h3">Brand refresh and website rebuild for a volunteer-powered community organization</p>
+					<div class="mt-8">
+						<h3 class="font-display text-headline text-h4">Challenge</h3>
+						<p class="text-body text-body mt-3">
+							A Massachusetts nonprofit that connects volunteers with community programs had outgrown its 2021 brand and Wix site. A new strategic plan had sharpened the messaging, but the site couldn't carry it, and the holiday drive ran on a separate site of its own.
+						</p>
+					</div>
+					<div class="mt-8">
+						<h3 class="font-display text-headline text-h4">How we helped</h3>
+						<ul class="mt-3 space-y-2">
+							<li class={outcomeClass}>Refreshed brand built into the site with an independent designer, with the brand orange adjusted to meet accessibility contrast standards</li>
+							<li class={outcomeClass}>Site rebuilt from Wix to WordPress, with every program on one consistent page structure, live for the 2026 season</li>
+							<li class={outcomeClass}>Holiday wish-list drive moved onto the organization's own site as a custom plugin</li>
+							<li class={outcomeClass}>Search, donor and volunteer communications strategies, now in the team's hands</li>
+						</ul>
 					</div>
 				</div>
-			</section>
+			</div>
+		</div>
+	</section>
 
-			<!-- CTA Block -->
-			<section class="bg-dark py-16 sm:py-20 lg:py-24">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8 text-center">
-					<h2 class="font-display text-white text-h2 lg:text-[3rem] lg:leading-[1.1]">Your company could be next.</h2>
-					<p class="text-body-lg text-body-light mt-4 max-w-xl mx-auto">30 minutes. We'll listen to where you are, and if we can help, we'll tell you exactly how.</p>
-					<div class="mt-10 flex flex-wrap justify-center gap-4 items-center">
-						<a href="https://calendly.com/chris-ssgrowthadvisors/" target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block">
-							Book a Call
-						</a>
-						<a href="/contact" class="text-body-light text-btn hover:text-white transition-colors duration-150 cursor-pointer inline-block py-3.5">
-							Or send a message &rarr;
-						</a>
+	<!-- Divider -->
+	<div class="max-w-6xl mx-auto px-5 sm:px-8"><hr class="border-border" /></div>
+
+	<!-- 3: Thomas E. Smith Foundation (executive operating experience, not a client) -->
+	<section id="national-nonprofit" class="bg-background py-12 sm:py-16 lg:py-20">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+				<div class="lg:col-span-4">
+					<p class="text-small text-accent-hover uppercase tracking-widest mb-2">{workTypes.current}</p>
+					<h2 class="font-display text-headline text-h2 lg:text-[2.25rem] lg:leading-[1.1]">Nonprofit Technology & Operating Experience</h2>
+					<p class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none mt-6">26+</p>
+					<p class="text-small text-body mt-1">states, one system</p>
+					<dl class="mt-6 space-y-4">
+						<div>
+							<dt class="text-small text-body uppercase tracking-wider">Organization</dt>
+							<dd class="text-body text-headline font-semibold mt-1">Thomas E. Smith Foundation (TESF)</dd>
+						</div>
+						<div>
+							<dt class="text-small text-body uppercase tracking-wider">Role</dt>
+							<dd class="text-body text-headline font-semibold mt-1">Chris Smith, Chief Advancement Officer</dd>
+						</div>
+					</dl>
+					<div class="mt-6 flex flex-wrap gap-2">
+						<span class={tagClass}>Nonprofit Growth & Operations</span>
+						<span class={tagClass}>Operations & Systems</span>
+						<span class={tagClass}>AI & Technology</span>
 					</div>
 				</div>
-			</section>
+				<div class="lg:col-span-8">
+					<p class="font-display text-headline text-h3">Fundraising and technology modernization for a national nonprofit</p>
+					<div class="mt-8">
+						<h3 class="font-display text-headline text-h4">Challenge</h3>
+						<p class="text-body text-body mt-3">
+							As the foundation's programs grew across the country, it needed one system for donor data, fundraising and communications, and the processes to run them.
+						</p>
+					</div>
+					<div class="mt-8">
+						<h3 class="font-display text-headline text-h4">What Chris built and runs</h3>
+						<ul class="mt-3 space-y-2">
+							<li class={outcomeClass}>Led the Salesforce NPSP implementation with an implementation partner, and now runs and extends it in-house</li>
+							<li class={outcomeClass}>One connected stack across Microsoft 365, Google Workspace, Salesforce and Notion</li>
+							<li class={outcomeClass}>First digital fundraising campaigns, tracked end to end through Marketing Cloud, GA4 and Givebutter</li>
+							<li class={outcomeClass}>Repeatable grant writing, stewardship and board engagement processes</li>
+							<li class={outcomeClass}>Claude Enterprise deployed across the team, including workspace setup and integrations with the foundation's existing tools</li>
+						</ul>
+						<p class="text-small text-body mt-6">
+							Chris does this work as the foundation's Chief Advancement Officer. The foundation is not a Start & Scale client.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Divider -->
+	<div class="max-w-6xl mx-auto px-5 sm:px-8"><hr class="border-border" /></div>
+
+	<!-- 4: Off-Grid Education Startup (founder-led venture) -->
+	<section id="off-grid-education" class="bg-background py-12 sm:py-16 lg:py-20">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+				<div class="lg:col-span-4">
+					<p class="text-small text-accent-hover uppercase tracking-widest mb-2">{workTypes.venture}</p>
+					<h2 class="font-display text-headline text-h2 lg:text-[2.25rem] lg:leading-[1.1]">Off-Grid Education Startup</h2>
+					<p class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none mt-6">0→1</p>
+					<p class="text-small text-body mt-1">a new venture, built from zero</p>
+					<div class="mt-6 flex flex-wrap gap-2">
+						<span class={tagClass}>Revenue & Growth</span>
+						<span class={tagClass}>AI & Technology</span>
+					</div>
+				</div>
+				<div class="lg:col-span-8">
+					<p class="font-display text-headline text-h3">Positioning, brand voice, GTM and content engine for a new venture</p>
+					<div class="mt-8">
+						<h3 class="font-display text-headline text-h4">Challenge</h3>
+						<p class="text-body text-body mt-3">
+							A new venture in outdoor education and preparedness, led by a co-founder whose National Guard background is the basis of the product, started with no audience, no brand presence and no revenue infrastructure.
+						</p>
+					</div>
+					<div class="mt-8">
+						<h3 class="font-display text-headline text-h4">What we built</h3>
+						<ul class="mt-3 space-y-2">
+							<li class={outcomeClass}>Positioning and competitive differentiation</li>
+							<li class={outcomeClass}>Brand voice</li>
+							<li class={outcomeClass}>Go-to-market plan, including the pricing model</li>
+							<li class={outcomeClass}>Content engine: content strategy, editorial calendar and AI-powered marketing agents for content production</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Prior operating experience lives on About -->
+	<div class="bg-background pb-12 sm:pb-16 lg:pb-20">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<a href="/about" class="text-accent-hover text-btn inline-block underline-offset-4 hover:underline cursor-pointer">
+				See Chris's track record &rarr;
+			</a>
+		</div>
+	</div>
+
+	<CtaBlock
+		heading="Working on something similar?"
+		body="30 minutes. If we can help, we'll tell you how."
+	/>
 </BaseLayout>

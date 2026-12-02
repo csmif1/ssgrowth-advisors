@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import StructuredData from '../../components/StructuredData.astro'
+import CtaBlock from '../../components/CtaBlock.astro'
 import { getCollection, render } from 'astro:content'
 
 export async function getStaticPaths() {
@@ -21,12 +22,12 @@ function readingTime(body: string): string {
 }
 
 function formatDate(date: Date): string {
-	return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+	return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
 }
 ---
 
 <BaseLayout
-	title={`${post.data.title} | Start & Scale Blog`}
+	title={`${post.data.title} | Start & Scale`}
 	description={post.data.description}
 	canonical={`/blog/${post.id}`}
 	ogType="article"
@@ -42,7 +43,7 @@ function formatDate(date: Date): string {
 			<!-- Post Header -->
 			<section class="bg-dark pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-48 lg:pb-28">
 				<div class="max-w-6xl mx-auto px-5 sm:px-8">
-					<a href="/blog" class="text-accent-muted text-btn hover:text-white transition-colors duration-150 cursor-pointer inline-block mb-8">&larr; All posts</a>
+					<a href="/blog" class="text-accent-muted text-btn hover:text-white transition-colors duration-150 cursor-pointer inline-block mb-8">&larr; All insights</a>
 					<h1 class="font-display text-white text-h1 lg:text-[3.75rem] lg:leading-[1.05] max-w-4xl">
 						{post.data.title}
 					</h1>
@@ -61,21 +62,10 @@ function formatDate(date: Date): string {
 				</div>
 			</section>
 
-			<!-- CTA Block -->
-			<section class="bg-dark py-16 sm:py-20 lg:py-24">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8 text-center">
-					<h2 class="font-display text-white text-h2 lg:text-[3rem] lg:leading-[1.1]">Want to talk through any of this?</h2>
-					<p class="text-body-lg text-body-light mt-4 max-w-xl mx-auto">30 minutes. No pitch. Just a conversation about where you are and what might help.</p>
-					<div class="mt-10 flex flex-wrap justify-center gap-4 items-center">
-						<a href="https://calendly.com/chris-ssgrowthadvisors/" target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block">
-							Book a Call
-						</a>
-						<a href="/contact" class="text-body-light text-btn hover:text-white transition-colors duration-150 cursor-pointer inline-block py-3.5">
-							Or send a message &rarr;
-						</a>
-					</div>
-				</div>
-			</section>
+	<CtaBlock
+		heading="Want to talk through any of this?"
+		body="A 30-minute conversation about where you are and what might help. No pitch."
+	/>
 </BaseLayout>
 
 <style is:global>

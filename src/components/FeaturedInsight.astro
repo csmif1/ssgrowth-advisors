@@ -1,0 +1,48 @@
+---
+import { getEntry } from 'astro:content'
+import { cta } from '../data/site'
+
+// Features one existing article. The article itself is not edited here:
+// title, description, date and author all come from the post's own front matter.
+export interface Props {
+	postId?: string
+	heading?: string
+	intro?: string
+}
+
+const {
+	postId = 'ai-favors-the-expert',
+	heading = 'Our perspective',
+	intro,
+} = Astro.props
+
+const post = await getEntry('blog', postId)
+
+const formatDate = (date: Date) =>
+	date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+---
+
+{post && (
+	<section class="bg-surface py-12 sm:py-16 lg:py-20" aria-labelledby="insight-heading">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<h2 id="insight-heading" class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">{heading}</h2>
+			{intro && <p class="text-body-lg text-body mt-4 max-w-2xl">{intro}</p>}
+
+			<article class="bg-background p-6 lg:p-10 rounded mt-10">
+				<p class="text-small text-body">{formatDate(post.data.date)} &middot; {post.data.author}</p>
+				<h3 class="font-display text-headline text-h3 lg:text-[2.25rem] lg:leading-[1.1] mt-3">
+					<a href={`/blog/${post.id}`} class="hover:text-accent transition-colors duration-150 cursor-pointer">{post.data.title}</a>
+				</h3>
+				<p class="text-body-lg text-body mt-4 max-w-3xl">{post.data.description}</p>
+				<div class="mt-6 flex flex-wrap gap-x-8 gap-y-3 items-center">
+					<a href={`/blog/${post.id}`} class="text-accent-hover text-btn inline-block underline-offset-4 hover:underline cursor-pointer">
+						Read the article<span class="sr-only">: {post.data.title}</span> &rarr;
+					</a>
+					<a href="/blog" class="text-accent-hover text-btn inline-block underline-offset-4 hover:underline cursor-pointer">
+						{cta.insights} &rarr;
+					</a>
+				</div>
+			</article>
+		</div>
+	</section>
+)}

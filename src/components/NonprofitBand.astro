@@ -1,0 +1,35 @@
+---
+import { nonprofitOffering } from '../data/practices'
+
+// Capability bullets live on Services and /nonprofits only, so Home shows the band without them.
+export interface Props {
+	showCapabilities?: boolean
+}
+
+const { showCapabilities = false } = Astro.props
+---
+
+<!-- Dedicated industry offering: Nonprofit Growth & Operations -->
+<section class="bg-dark-surface py-12 sm:py-16 lg:py-20" aria-labelledby="nonprofit-band-heading">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8">
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+			<div class="lg:col-span-7">
+				<p class="text-small text-accent uppercase tracking-widest mb-4">For nonprofits</p>
+				<h2 id="nonprofit-band-heading" class="font-display text-white text-h2 lg:text-[3rem] lg:leading-[1.1]">{nonprofitOffering.name}</h2>
+				<p class="text-body-lg text-body-light mt-4 max-w-2xl">{nonprofitOffering.summary}</p>
+				<a href={nonprofitOffering.href} class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block mt-8">
+					Explore our nonprofit practice
+				</a>
+			</div>
+			{showCapabilities && (
+			<ul role="list" class="lg:col-span-5 space-y-3 lg:mt-12">
+				<li class="text-body text-body-light pl-4 border-l-2 border-accent">Development and fundraising strategy</li>
+				<li class="text-body text-body-light pl-4 border-l-2 border-accent">Board engagement</li>
+				<li class="text-body text-body-light pl-4 border-l-2 border-accent">Technology and donor infrastructure</li>
+				<li class="text-body text-body-light pl-4 border-l-2 border-accent">AI and operational efficiency</li>
+				<li class="text-body text-body-light pl-4 border-l-2 border-accent">Fractional leadership and strategic initiatives</li>
+			</ul>
+			)}
+		</div>
+	</div>
+</section>

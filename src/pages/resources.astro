@@ -72,7 +72,7 @@ const maxScore = totalQuestions * 5
 const scoreFieldName = (name) => `score_${name.toLowerCase().replace(/[^a-z]+/g, '_')}`
 
 const tiers = [
-	{ min: 130, max: 160, name: 'Ready to scale', desc: 'Your foundation is solid. The next step is identifying the highest-leverage growth initiative and executing. Advisory support can accelerate what\'s already working.' },
+	{ min: 130, max: 160, name: 'Ready to scale', desc: 'Your foundation is solid. The next step is identifying the growth initiative with the most impact and executing. Advisory support can accelerate what\'s already working.' },
 	{ min: 95, max: 129, name: 'Close, with gaps', desc: 'You have the basics, but specific areas need attention before you scale. Scaling on top of these gaps will magnify them.' },
 	{ min: 60, max: 94, name: 'Foundation first', desc: 'Significant infrastructure work needed before aggressive growth makes sense. The good news: these are fixable problems with clear solutions.' },
 	{ min: 32, max: 59, name: 'Starting from scratch', desc: 'That\'s fine. Every company in this assessment started here. Focus on the lowest-scoring category first and build up.' },
@@ -80,6 +80,7 @@ const tiers = [
 
 import BaseLayout from '../layouts/BaseLayout.astro'
 import StructuredData from '../components/StructuredData.astro'
+import CtaBlock from '../components/CtaBlock.astro'
 import StagePicker from '../components/StagePicker.astro'
 import FormStatus from '../components/FormStatus.astro'
 import { formEndpoints } from '../data/forms'
@@ -268,28 +269,17 @@ let questionNumber = 0
 							</button>
 							<FormStatus
 								success="Thanks for taking the assessment. Your results will be in your inbox within 24 hours."
-								error="That didn't go through. Try again in a minute, or book a call below."
+								error="That didn't go through. Try again in a minute, or schedule a conversation below."
 							/>
 						</form>
 					</div>
 				</div>
 			</section>
 
-			<!-- CTA Block -->
-			<section class="bg-dark py-16 sm:py-20 lg:py-24">
-				<div class="max-w-6xl mx-auto px-5 sm:px-8 text-center">
-					<h2 class="font-display text-white text-h2 lg:text-[3rem] lg:leading-[1.1]">Want help closing the gaps?</h2>
-					<p class="text-body-lg text-body-light mt-4 max-w-xl mx-auto">30 minutes. We'll walk through your results and tell you where to focus first.</p>
-					<div class="mt-10 flex flex-wrap justify-center gap-4 items-center">
-						<a href="https://calendly.com/chris-ssgrowthadvisors/" target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block">
-							Book a Call
-						</a>
-						<a href="/contact" class="text-body-light text-btn hover:text-white transition-colors duration-150 cursor-pointer inline-block py-3.5">
-							Or send a message &rarr;
-						</a>
-					</div>
-				</div>
-			</section>
+	<CtaBlock
+		heading="Want help closing the gaps?"
+		body="A 30-minute conversation. We'll walk through your results and tell you where to focus first."
+	/>
 
 	<script>
 			const fieldsets = document.querySelectorAll('fieldset[data-question]')

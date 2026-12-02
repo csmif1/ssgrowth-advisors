@@ -1,11 +1,12 @@
 ---
-import { companies, showExperienceTags } from '../data/experience'
+import { companies, experienceLabel, experienceNote, showExperienceTags } from '../data/experience'
 ---
 
 <!-- Company Showcase: full-bleed type wall -->
 <div class="bg-dark py-16 sm:py-20 lg:py-28">
 	<div class="max-w-6xl mx-auto px-5 sm:px-8">
-		<p id="showcase-label" class="text-small text-accent uppercase tracking-widest">Where our advisors have operated</p>
+		<h2 id="showcase-label" class="font-display text-white text-h2 lg:text-[3rem] lg:leading-[1.1]">{experienceLabel}</h2>
+		<p class="text-body-lg text-body-light mt-4 max-w-2xl">{experienceNote}</p>
 		<ul
 			role="list"
 			aria-labelledby="showcase-label"
