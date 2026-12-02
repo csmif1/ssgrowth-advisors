@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import StructuredData from '../components/StructuredData.astro'
+import FeaturedInsight from '../components/FeaturedInsight.astro'
+import CtaBlock from '../components/CtaBlock.astro'
+import { calendlyUrl, cta, workTypes } from '../data/site'
+
+const applications = [
+	{
+		title: 'Reduce administrative work',
+		body: 'Document processing, repetitive tasks, reporting, internal communication and administrative workflows.',
+	},
+	{
+		title: 'Improve customer engagement',
+		body: 'Client intake, sales follow-up, inquiries, customer communication and related workflows.',
+	},
+	{
+		title: 'Make better use of business data',
+		body: 'Research, analysis, business intelligence and extracting useful information from existing systems and documents.',
+	},
+	{
+		title: 'Build tools for your business',
+		body: 'Custom applications, internal tools, workflow automation and integrations designed around specific business requirements.',
+	},
+]
+
+const stages = [
+	{
+		number: '01',
+		title: 'Discovery',
+		body: "Learn how the business runs, what eats the team's time and what leadership wants to change.",
+	},
+	{
+		number: '02',
+		title: 'Prioritization',
+		body: 'Rank opportunities by business impact, complexity and cost.',
+	},
+	{
+		number: '03',
+		title: 'Implementation',
+		body: 'Build, test and implement a right-sized solution with your team.',
+	},
+	{
+		number: '04',
+		title: 'Adoption',
+		body: 'Make sure the people using it understand it and keep using it.',
+	},
+]
+---
+
+<BaseLayout
+	title="AI & Technology Advisory | Start & Scale"
+	description="Practical AI advisory, workflow automation and technology implementation for founders and business owners across Greater Boston and beyond."
+	canonical="/ai"
+>
+	<StructuredData type="organization" />
+
+	<!-- Hero -->
+	<section class="bg-dark pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-48 lg:pb-28">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<p class="text-small text-accent uppercase tracking-widest mb-4">AI & Technology</p>
+			<h1 class="font-display text-white text-h1 lg:text-[3.75rem] lg:leading-[1.05] max-w-4xl">
+				Start with the business problem. Not the technology.
+			</h1>
+			<p class="text-body-lg text-body-light mt-6 max-w-2xl">
+				We work alongside business owners and leadership teams to identify where AI can improve how their businesses operate and help them put it to work.
+			</p>
+			<div class="mt-10">
+				<a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block">
+					{cta.discovery}<span class="sr-only"> (opens Calendly in a new tab)</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Where we can help -->
+	<section class="bg-background py-12 sm:py-16 lg:py-20">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<h2 class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Where we can help</h2>
+
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10">
+				{applications.map((application) => (
+					<article class="bg-surface p-6 lg:p-8 rounded">
+						<h3 class="font-display text-headline text-h3">{application.title}</h3>
+						<p class="text-body text-body mt-3">{application.body}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- How we work -->
+	<section class="bg-surface py-12 sm:py-16 lg:py-20">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<h2 class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">How we work</h2>
+			<p class="text-body-lg text-body mt-4 max-w-2xl">
+				Four stages, sized to the problem. Sometimes the fix is a process change and no new tool.
+			</p>
+
+			<ol role="list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+				{stages.map((stage) => (
+					<li class="bg-background p-6 rounded">
+						<p class="font-display text-accent-hover text-h4" aria-hidden="true">{stage.number}</p>
+						<h3 class="font-display text-headline text-h4 mt-2">{stage.title}</h3>
+						<p class="text-body text-body mt-3">{stage.body}</p>
+					</li>
+				))}
+			</ol>
+
+			<div class="mt-10 max-w-3xl">
+				<h3 class="font-display text-headline text-h4">People stay in charge of the work</h3>
+				<p class="text-body text-body mt-3">
+					Before we build anything, we agree with you on who reviews what the tool produces, which information it can see and who has access to it. We'll tell you when a use case isn't a good fit.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Selected work and experience -->
+	<section class="bg-background py-12 sm:py-16 lg:py-20">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<h2 class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Selected work and experience</h2>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+				<article class="bg-surface p-6 lg:p-8 rounded flex flex-col">
+					<p class="text-small text-accent-hover uppercase tracking-wider mb-3">{workTypes.venture}</p>
+					<h3 class="font-display text-headline text-h4">TrustFlow360</h3>
+					<p class="text-body text-body mt-2 mb-4">
+						Software for irrevocable life insurance trust administration, which we developed using AI-assisted software development.
+					</p>
+					<a href="/case-studies#legal-tech-saas" class="text-accent-hover text-btn mt-auto inline-block underline-offset-4 hover:underline cursor-pointer">
+						Read the TrustFlow360 case study &rarr;
+					</a>
+				</article>
+
+				<article class="bg-surface p-6 lg:p-8 rounded flex flex-col">
+					<p class="text-small text-accent-hover uppercase tracking-wider mb-3">{workTypes.current}</p>
+					<h3 class="font-display text-headline text-h4">Nonprofit technology and operational infrastructure</h3>
+					<p class="text-body text-body mt-2 mb-4">
+						As Chief Advancement Officer of the Thomas E. Smith Foundation, Chris runs and extends its Salesforce NPSP system in-house and deployed Claude Enterprise across the team.
+					</p>
+					<a href="/case-studies#national-nonprofit" class="text-accent-hover text-btn mt-auto inline-block underline-offset-4 hover:underline cursor-pointer">
+						Read about this operating experience &rarr;
+					</a>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- Working with local businesses -->
+	<section class="bg-dark-surface py-12 sm:py-16 lg:py-20">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<div class="max-w-3xl">
+				<h2 class="font-display text-white text-h2 lg:text-[3rem] lg:leading-[1.1]">Working with local businesses</h2>
+				<p class="text-body-lg text-body-light mt-6">
+					Based in Greater Boston, MA, we've developed relationships with business owners throughout the North Shore and across the region. We're particularly interested in helping independently owned businesses find where AI and technology can simplify day-to-day operations. We also work with organizations outside Massachusetts.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Thought leadership -->
+	<FeaturedInsight heading="Our perspective on AI" />
+
+	<CtaBlock
+		heading="Let's start with a conversation."
+		body="Tell us about your business and what you're working on."
+	/>
+</BaseLayout>

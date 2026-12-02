@@ -1,5 +1,10 @@
-// Companies where our advisors have operated. Shown as text only, never logos.
+// Companies where our advisory team has worked. Shown as text only, never logos.
 // Home's experience strip and About's showcase both read from this list.
+// One combined list, never split by person. None of these companies is a client or an endorser,
+// and the heading and line below say so wherever the list appears.
+
+export const experienceLabel = 'Experience Behind Start & Scale'
+export const experienceNote = 'Companies where our advisory team has worked. Not a client list.'
 
 export type ExperienceTag = 'Fortune 50' | 'Hypergrowth' | 'Startup' | 'Nonprofit'
 

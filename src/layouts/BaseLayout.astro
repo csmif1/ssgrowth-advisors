@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import { calendlyUrl, cta, footerLinks, navLinks } from '../data/site'
 
 export interface Props {
   title: string
@@ -19,6 +20,11 @@ const {
 
 const canonicalURL = new URL(canonical, Astro.site).href
 const ogImageURL = new URL(ogImage, Astro.site).href
+
+// Marks the current section in the nav (a blog post still lights up "Insights").
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+// 'page' for the page itself, 'true' for a section that contains it.
+const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined)
 ---
 
 <!DOCTYPE html>
@@ -44,6 +50,10 @@ const ogImageURL = new URL(ogImage, Astro.site).href
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={ogImageURL} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Start & Scale" />
+		<meta property="og:locale" content="en_US" />
 		<meta property="og:site_name" content="Start & Scale" />
 
 		<!-- Twitter Card Tags -->
@@ -55,21 +65,24 @@ const ogImageURL = new URL(ogImage, Astro.site).href
 	</head>
 	<body class="bg-background text-body">
 
+		<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:bg-background focus:text-headline focus:px-4 focus:py-2 focus:rounded">Skip to content</a>
+
 		<!-- Navigation -->
-		<nav class="fixed top-0 left-0 right-0 z-50 bg-dark/95 backdrop-blur-sm">
+		<nav class="fixed top-0 left-0 right-0 z-50 bg-dark/95 backdrop-blur-sm" aria-label="Main navigation">
 			<div class="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
-				<a href="/" class="cursor-pointer"><img src="/sslogo.svg" alt="Start & Scale" height="40" style="height:40px;width:auto;" /></a>
-				<div class="hidden md:flex items-center gap-8">
-					<a href="/about" class="text-nav text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">About</a>
-					<a href="/services" class="text-nav text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">Services</a>
-					<a href="/case-studies" class="text-nav text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">Case Studies</a>
-					<a href="/blog" class="text-nav text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">Blog</a>
-					<a href="/resources" class="text-nav text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">Resources</a>
-					<a href="/contact" class="text-nav text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">Contact</a>
+				<a href="/" class="cursor-pointer shrink-0"><img src="/sslogo.svg" alt="Start & Scale home" width="155" height="40" style="height:40px;width:auto;" /></a>
+				<div class="hidden lg:flex items-center gap-6 xl:gap-8">
+					{navLinks.map((link) => (
+						<a
+							href={link.href}
+							aria-current={current(link.href)}
+							class="text-nav text-body-light hover:text-accent-muted [&[aria-current]]:text-accent-muted transition-colors duration-150 cursor-pointer whitespace-nowrap"
+						>{link.label}</a>
+					))}
 				</div>
 				<div class="flex items-center gap-3">
-					<a href="https://calendly.com/chris-ssgrowthadvisors/" target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-5 py-2.5 rounded hover:brightness-90 transition duration-150 cursor-pointer">Book a Call</a>
-					<button id="menu-toggle" type="button" class="md:hidden flex items-center justify-center w-10 h-10 text-white" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+					<a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-5 py-2.5 rounded hover:brightness-90 transition duration-150 cursor-pointer whitespace-nowrap">{cta.talk}<span class="sr-only"> (opens Calendly in a new tab)</span></a>
+					<button id="menu-toggle" type="button" class="lg:hidden flex items-center justify-center w-10 h-10 text-white cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
 						<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
 						</svg>
@@ -79,23 +92,25 @@ const ogImageURL = new URL(ogImage, Astro.site).href
 		</nav>
 
 		<!-- Mobile Menu Overlay -->
-		<div id="mobile-menu" class="fixed inset-0 z-[60] bg-dark/98 backdrop-blur-sm hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+		<div id="mobile-menu" class="fixed inset-0 z-[60] bg-dark/98 backdrop-blur-sm hidden overflow-y-auto" role="dialog" aria-modal="true" aria-label="Navigation menu">
 			<div class="flex items-center justify-between h-16 max-w-6xl mx-auto px-5 sm:px-8">
-				<a href="/"><img src="/sslogo.svg" alt="Start & Scale" height="40" style="height:40px;width:auto;" /></a>
-				<button id="menu-close" type="button" class="flex items-center justify-center w-10 h-10 text-white" aria-label="Close menu">
+				<a href="/"><img src="/sslogo.svg" alt="Start & Scale home" width="155" height="40" style="height:40px;width:auto;" /></a>
+				<button id="menu-close" type="button" class="flex items-center justify-center w-10 h-10 text-white cursor-pointer" aria-label="Close menu">
 					<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
 					</svg>
 				</button>
 			</div>
-			<nav class="flex flex-col items-center justify-center gap-8 pt-16" aria-label="Mobile navigation">
-				<a href="/about" class="font-display text-white text-2xl hover:text-accent-muted transition-colors duration-150">About</a>
-				<a href="/services" class="font-display text-white text-2xl hover:text-accent-muted transition-colors duration-150">Services</a>
-				<a href="/case-studies" class="font-display text-white text-2xl hover:text-accent-muted transition-colors duration-150">Case Studies</a>
-				<a href="/blog" class="font-display text-white text-2xl hover:text-accent-muted transition-colors duration-150">Blog</a>
-				<a href="/resources" class="font-display text-white text-2xl hover:text-accent-muted transition-colors duration-150">Resources</a>
-				<a href="/contact" class="font-display text-white text-2xl hover:text-accent-muted transition-colors duration-150">Contact</a>
-				<a href="https://calendly.com/chris-ssgrowthadvisors/" target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 mt-4">Book a Call</a>
+			<nav class="flex flex-col items-center justify-center gap-6 pt-8 pb-12" aria-label="Mobile navigation">
+				<a href="/" class="font-display text-white text-2xl hover:text-accent-muted transition-colors duration-150">Home</a>
+				{navLinks.map((link) => (
+					<a
+						href={link.href}
+						aria-current={current(link.href)}
+						class="font-display text-white text-2xl hover:text-accent-muted [&[aria-current]]:text-accent-muted transition-colors duration-150"
+					>{link.label}</a>
+				))}
+				<a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 mt-4">{cta.talk}<span class="sr-only"> (opens Calendly in a new tab)</span></a>
 			</nav>
 		</div>
 
@@ -108,12 +123,14 @@ const ogImageURL = new URL(ogImage, Astro.site).href
 				menu.classList.remove('hidden');
 				document.body.style.overflow = 'hidden';
 				toggle.setAttribute('aria-expanded', 'true');
+				close.focus();
 			}
 
 			function closeMenu() {
 				menu.classList.add('hidden');
 				document.body.style.overflow = '';
 				toggle.setAttribute('aria-expanded', 'false');
+				toggle.focus();
 			}
 
 			toggle.addEventListener('click', openMenu);
@@ -128,9 +145,24 @@ const ogImageURL = new URL(ogImage, Astro.site).href
 			menu.querySelectorAll('a').forEach((link) => {
 				link.addEventListener('click', closeMenu);
 			});
+
+			// Keep Tab inside the open menu
+			menu.addEventListener('keydown', (e) => {
+				if (e.key !== 'Tab') return;
+				const items = menu.querySelectorAll('a, button');
+				const first = items[0];
+				const last = items[items.length - 1];
+				if (e.shiftKey && document.activeElement === first) {
+					e.preventDefault();
+					last.focus();
+				} else if (!e.shiftKey && document.activeElement === last) {
+					e.preventDefault();
+					first.focus();
+				}
+			});
 		</script>
 
-		<main>
+		<main id="main">
 			<slot />
 		</main>
 
@@ -139,29 +171,34 @@ const ogImageURL = new URL(ogImage, Astro.site).href
 			<div class="max-w-6xl mx-auto px-5 sm:px-8">
 				<div class="grid grid-cols-1 sm:grid-cols-12 gap-8">
 					<div class="sm:col-span-6">
-						<a href="/"><img src="/sslogo.svg" alt="Start & Scale" height="40" style="height:40px;width:auto;" /></a>
-						<p class="text-body text-body-light mt-4 max-w-sm">Operating partners who meet founders and leadership teams where they are.</p>
-						<p class="text-body text-body-light mt-2">Marblehead, MA</p>
+						<a href="/"><img src="/sslogo.svg" alt="Start & Scale home" width="155" height="40" loading="lazy" style="height:40px;width:auto;" /></a>
+						<p class="text-body text-body-light mt-4 max-w-sm">Operator-led growth, operations and AI advisory.</p>
+						<p class="text-body text-body-light mt-2">Greater Boston, MA</p>
 					</div>
 					<nav aria-label="Footer navigation" class="sm:col-span-3">
 						<p class="text-small text-body-light uppercase tracking-widest mb-4">Navigate</p>
 						<div class="flex flex-col gap-2">
-							<a href="/about" class="text-body text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">About</a>
-							<a href="/services" class="text-body text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">Services</a>
-							<a href="/case-studies" class="text-body text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">Case Studies</a>
-							<a href="/blog" class="text-body text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">Blog</a>
+							{footerLinks.navigate.map((link) => (
+								<a href={link.href} class="text-body text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">{link.label}</a>
+							))}
 						</div>
 					</nav>
 					<nav aria-label="Footer connect" class="sm:col-span-3">
 						<p class="text-small text-body-light uppercase tracking-widest mb-4">Connect</p>
 						<div class="flex flex-col gap-2">
-							<a href="/contact" class="text-body text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">Contact</a>
-							<a href="/resources" class="text-body text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer">Resources</a>
+							{footerLinks.connect.map((link) => (
+								<a
+									href={link.href}
+									target={link.external ? '_blank' : undefined}
+									rel={link.external ? 'noopener noreferrer' : undefined}
+									class="text-body text-body-light hover:text-accent-muted transition-colors duration-150 cursor-pointer"
+								>{link.label}{link.external && <span class="sr-only"> (opens in a new tab)</span>}</a>
+							))}
 						</div>
 					</nav>
 				</div>
 				<div class="mt-12 pt-8 border-t border-dark-surface">
-					<p class="text-small text-body-light">&copy; 2026 Start & Scale. All rights reserved.</p>
+					<p class="text-small text-body-light">&copy; 2026 Start & Scale</p>
 				</div>
 			</div>
 		</footer>

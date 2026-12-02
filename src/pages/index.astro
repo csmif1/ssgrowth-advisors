@@ -1,13 +1,46 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import StructuredData from '../components/StructuredData.astro'
+import NonprofitBand from '../components/NonprofitBand.astro'
 import StagesSection from '../components/StagesSection.astro'
-import { companies } from '../data/experience'
+import FeaturedInsight from '../components/FeaturedInsight.astro'
+import CtaBlock from '../components/CtaBlock.astro'
+import { companies, experienceLabel, experienceNote } from '../data/experience'
+import { practices } from '../data/practices'
+import { calendlyUrl, cta, workTypes } from '../data/site'
+
+// Each example says what it is: client work, a venture we founded, or an operating role.
+const selectedWork = [
+	{
+		type: workTypes.venture,
+		title: 'TrustFlow360',
+		body: 'Trust administration software we built with AI-assisted development. Initial client onboarding is underway.',
+		href: '/case-studies#legal-tech-saas',
+	},
+	{
+		type: workTypes.client,
+		title: 'Community Nonprofit',
+		body: 'Brand refresh, website rebuild and communications strategy for a volunteer-powered community organization.',
+		href: '/case-studies#community-nonprofit',
+	},
+	{
+		type: workTypes.current,
+		title: 'Nonprofit Technology & Operating Experience',
+		body: 'As Chief Advancement Officer of the Thomas E. Smith Foundation, Chris Smith led the Salesforce NPSP implementation with an implementation partner, and now runs and extends it in-house.',
+		href: '/case-studies#national-nonprofit',
+	},
+	{
+		type: workTypes.venture,
+		title: 'Off-Grid Education Startup',
+		body: "Positioning, brand voice, go-to-market and content engine for a venture built on its co-founder's National Guard background.",
+		href: '/case-studies#off-grid-education',
+	},
+]
 ---
 
 <BaseLayout
-	title="Start & Scale | Operating Partners for Founders"
-	description="Revenue, brand, communications, operations, fundraising, and AI advisory for founder-led startups, SMBs, and nonprofits. We build what we recommend."
+	title="Start & Scale | Growth, Operations & AI Advisory"
+	description="Start & Scale works alongside founders, business owners and leadership teams to grow revenue, improve operations and implement practical AI and technology solutions."
 >
 	<StructuredData type="organization" />
 
@@ -15,50 +48,75 @@ import { companies } from '../data/experience'
 	<section class="hero-gradient relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-48 lg:pb-28">
 		<div class="relative max-w-6xl mx-auto px-5 sm:px-8">
 			<h1 class="font-display text-white text-h1 lg:text-[3.75rem] lg:leading-[1.05] max-w-4xl">
-				Your company outgrew your playbook.
+				Built for what's next.
 			</h1>
 			<p class="text-body-lg text-body-light mt-6 max-w-2xl">
-				We meet founders and leadership teams where they are and build the plan to get where they want to go, together.
+				We work alongside founders, business owners and leadership teams to grow revenue, improve operations and put AI and technology to work.
+			</p>
+			<p class="text-small text-accent-muted uppercase tracking-widest mt-6 max-w-none">
+				Commercial leadership. Operating experience. Hands-on implementation.
 			</p>
 			<div class="mt-10 flex flex-wrap gap-4 items-center">
-				<a href="https://calendly.com/chris-ssgrowthadvisors/" target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block">
-					Book a Call
+				<a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block">
+					{cta.talk}<span class="sr-only"> (opens Calendly in a new tab)</span>
 				</a>
 				<a href="/case-studies" class="text-accent-muted text-btn hover:text-white transition-colors duration-150 cursor-pointer inline-block py-3.5">
-					See the Work &rarr;
+					{cta.work} &rarr;
 				</a>
 			</div>
 		</div>
 	</section>
 
-	<!-- Proof Strip -->
-	<section class="bg-dark-surface py-12 sm:py-16 lg:py-20">
+	<!-- Intro, attributed results, then the combined company list -->
+	<section class="bg-background py-12 sm:py-16 lg:py-20" aria-labelledby="experience-heading">
 		<div class="max-w-6xl mx-auto px-5 sm:px-8">
-			<div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-				<div>
-					<p class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none">$120M</p>
-					<p class="text-small text-body-light mt-2">ARR scaled in 24 months</p>
-				</div>
-				<div>
-					<p class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none">16</p>
-					<p class="text-small text-body-light mt-2">Markets launched from zero</p>
-				</div>
-				<div>
-					<p class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none">42</p>
-					<p class="text-small text-body-light mt-2">Person org built in 8 months</p>
-				</div>
-				<div>
-					<p class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none">15+</p>
-					<p class="text-small text-body-light mt-2">Years of operating experience</p>
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+				<h2 id="experience-heading" class="lg:col-span-5 font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Where our experience comes from</h2>
+				<div class="lg:col-span-7 space-y-4">
+					<p class="text-body-lg text-body">
+						Our experience comes from working inside founder-led businesses, building teams, growing revenue and developing the infrastructure organizations need to scale. We start by understanding the business, its people and its objectives, then work alongside leadership to execute.
+					</p>
+					<a href="/about" class="text-accent-hover text-btn inline-block underline-offset-4 hover:underline cursor-pointer pt-2">
+						Meet the founder &rarr;
+					</a>
 				</div>
 			</div>
+		</div>
+	</section>
+
+	<!-- Proof Strip: prior operating results, attributed -->
+	<section class="bg-dark-surface py-12 sm:py-16 lg:py-20" aria-labelledby="proof-heading">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<h3 id="proof-heading" class="text-small text-accent uppercase tracking-widest mb-8 font-body">Results from prior roles</h3>
+			<dl class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+				<div class="flex flex-col-reverse justify-end">
+					<dt class="text-small text-body-light mt-2">Regional ARR at WeWork, up from $20M in 24 months</dt>
+					<dd class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none">$120M</dd>
+				</div>
+				<div class="flex flex-col-reverse justify-end">
+					<dt class="text-small text-body-light mt-2">Markets launched across WeWork and CloudKitchens</dt>
+					<dd class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none">16</dd>
+				</div>
+				<div class="flex flex-col-reverse justify-end">
+					<dt class="text-small text-body-light mt-2">Person revenue team built at CloudKitchens in 8 months</dt>
+					<dd class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none">42</dd>
+				</div>
+				<div class="flex flex-col-reverse justify-end">
+					<dt class="text-small text-body-light mt-2">Years of operating experience</dt>
+					<dd class="font-display text-accent text-stat lg:text-[4.5rem] lg:leading-none">15+</dd>
+				</div>
+			</dl>
+			<p class="text-small text-body-light mt-8 max-w-3xl">
+				Results from Chris Smith's roles at WeWork and CloudKitchens, before Start & Scale.
+			</p>
 		</div>
 	</section>
 
 	<!-- Experience Strip -->
 	<section class="bg-background py-12 sm:py-16">
 		<div class="max-w-6xl mx-auto px-5 sm:px-8 text-center">
-			<p id="experience-label" class="text-small text-body uppercase tracking-widest mb-6">Where our advisors have operated</p>
+			<h2 id="experience-label" class="font-display text-headline text-h3">{experienceLabel}</h2>
+			<p class="text-body text-body mt-3 mb-8 max-w-none">{experienceNote}</p>
 			<ul role="list" aria-labelledby="experience-label" class="name-list flex flex-wrap justify-center items-center gap-y-3 font-display text-headline text-lg sm:text-xl font-semibold [--slash-gap:1.4em]">
 				{companies.map((company, i) => (
 					<li>
@@ -70,137 +128,67 @@ import { companies } from '../data/experience'
 		</div>
 	</section>
 
+	<!-- Where we meet you: the four stages -->
 	<StagesSection />
 
-	<!-- Services Overview -->
+	<!-- Three practice areas -->
 	<section class="bg-surface py-12 sm:py-16 lg:py-20">
 		<div class="max-w-6xl mx-auto px-5 sm:px-8">
 			<h2 class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">What we do</h2>
-			<p class="text-body-lg text-body mt-4 max-w-2xl">Five practice areas. One organizing principle: <span class="font-semibold">clarity drives growth</span>.</p>
+			<p class="text-body-lg text-body mt-4 max-w-2xl">Three practice areas. Most engagements draw on more than one.</p>
 
-			<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10">
-				<!-- Revenue & GTM -->
-				<article class="bg-background p-6 lg:p-8 rounded hover:shadow-md transition-shadow duration-200 cursor-pointer group">
-					<h3 class="font-display text-headline text-h3">Revenue & GTM</h3>
-					<p class="text-body text-body mt-3">Sales process, pipeline architecture, pricing, and channel strategy. From first rep to full revenue org.</p>
-					<a href="/services#revenue-gtm" class="text-accent-hover text-btn mt-4 inline-block underline-offset-4 group-hover:underline">
-						Learn how &rarr;
-					</a>
-				</article>
-
-				<!-- Brand & Communications -->
-				<article class="bg-background p-6 lg:p-8 rounded hover:shadow-md transition-shadow duration-200 cursor-pointer group">
-					<h3 class="font-display text-headline text-h3">Brand & Communications</h3>
-					<p class="text-body text-body mt-3">Brand identity, positioning, messaging, and communications strategy. Then we build the website that carries it.</p>
-					<a href="/services#brand-communications" class="text-accent-hover text-btn mt-4 inline-block underline-offset-4 group-hover:underline">
-						Learn how &rarr;
-					</a>
-				</article>
-
-				<!-- Operations & Systems -->
-				<article class="bg-background p-6 lg:p-8 rounded hover:shadow-md transition-shadow duration-200 cursor-pointer group">
-					<h3 class="font-display text-headline text-h3">Operations & Systems</h3>
-					<p class="text-body text-body mt-3">Tech stack audits, CRM, marketing automation, process design, and team structure. We configure and deploy the systems ourselves.</p>
-					<a href="/services#operations-systems" class="text-accent-hover text-btn mt-4 inline-block underline-offset-4 group-hover:underline">
-						Learn how &rarr;
-					</a>
-				</article>
-
-				<!-- Fundraising & Investor Readiness -->
-				<article class="bg-background p-6 lg:p-8 rounded hover:shadow-md transition-shadow duration-200 cursor-pointer group">
-					<h3 class="font-display text-headline text-h3">Fundraising & Investor Readiness</h3>
-					<p class="text-body text-body mt-3">Deck, narrative, metrics packaging, and investor outreach strategy. Shaped by experience from stealth to IPO-track.</p>
-					<a href="/services#fundraising" class="text-accent-hover text-btn mt-4 inline-block underline-offset-4 group-hover:underline">
-						Learn how &rarr;
-					</a>
-				</article>
-
-				<!-- AI & Technology -->
-				<article class="bg-background p-6 lg:p-8 rounded hover:shadow-md transition-shadow duration-200 cursor-pointer group">
-					<h3 class="font-display text-headline text-h3">AI & Technology</h3>
-					<p class="text-body text-body mt-3">AI pilots, workflow automation, and team rollout, inside your own environment. We build production AI systems, not strategy decks.</p>
-					<a href="/services#ai-technology" class="text-accent-hover text-btn mt-4 inline-block underline-offset-4 group-hover:underline">
-						Learn how &rarr;
-					</a>
-				</article>
-
-				<!-- Growth Readiness Assessment -->
-				<article class="bg-background p-6 lg:p-8 rounded hover:shadow-md transition-shadow duration-200 cursor-pointer group">
-					<h3 class="font-display text-headline text-h3">Growth Readiness Assessment</h3>
-					<p class="text-body text-body mt-3">Answer 32 questions across six categories and see where your company is ready to scale, and which gaps to close first.</p>
-					<a href="/resources" class="text-accent-hover text-btn mt-4 inline-block underline-offset-4 group-hover:underline">
-						Take the assessment &rarr;
-					</a>
-				</article>
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+				{practices.map((practice) => (
+					<article class="relative bg-background p-6 lg:p-8 rounded hover:shadow-md transition-shadow duration-200 group flex flex-col">
+						<h3 class="font-display text-headline text-h3">{practice.name}</h3>
+						<p class="text-body text-body mt-3 mb-6">{practice.summary}</p>
+						<a href={practice.href} class="text-accent-hover text-btn mt-auto inline-block underline-offset-4 group-hover:underline cursor-pointer after:absolute after:inset-0">
+							{practice.linkLabel} &rarr;
+						</a>
+					</article>
+				))}
 			</div>
+
+			<a href="/services" class="text-accent-hover text-btn mt-8 inline-block underline-offset-4 hover:underline cursor-pointer">
+				{cta.services} &rarr;
+			</a>
 		</div>
 	</section>
 
-	<!-- Case Study Teaser -->
+	<!-- Dedicated nonprofit industry offering -->
+	<NonprofitBand />
+
+	<!-- Selected work and operating experience -->
 	<section class="bg-background py-12 sm:py-16 lg:py-20">
 		<div class="max-w-6xl mx-auto px-5 sm:px-8">
 			<h2 class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Selected work</h2>
-			<p class="text-body-lg text-body mt-4 max-w-2xl">Outcomes from founder-led companies and nonprofits navigating inflection points.</p>
 
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
-				<article class="bg-surface p-6 lg:p-8 rounded">
-					<p class="font-display text-accent text-stat">23</p>
-					<p class="text-small text-body uppercase tracking-wider mt-1 mb-4">Edge Functions shipped</p>
-					<h3 class="font-display text-headline text-h4">Legal-Tech SaaS Platform</h3>
-					<p class="text-body text-body mt-2">Full-stack React/TypeScript/Supabase platform with AI document processing, built end-to-end from zero.</p>
-					<a href="/case-studies#legal-tech-saas" class="text-accent-hover text-btn mt-4 inline-block underline-offset-4 hover:underline cursor-pointer">
-						Read more &rarr;
-					</a>
-				</article>
-
-				<article class="bg-surface p-6 lg:p-8 rounded">
-					<p class="font-display text-accent text-stat">2021→2026</p>
-					<p class="text-small text-body uppercase tracking-wider mt-1 mb-4">brand and site, refreshed</p>
-					<h3 class="font-display text-headline text-h4">Local Nonprofit</h3>
-					<p class="text-body text-body mt-2">Brand refresh, website rebuild, and communications strategy for a volunteer-powered community organization.</p>
-					<a href="/case-studies#local-nonprofit" class="text-accent-hover text-btn mt-4 inline-block underline-offset-4 hover:underline cursor-pointer">
-						Read more &rarr;
-					</a>
-				</article>
-
-				<article class="bg-surface p-6 lg:p-8 rounded">
-					<p class="font-display text-accent text-stat">29</p>
-					<p class="text-small text-body uppercase tracking-wider mt-1 mb-4">states, one system</p>
-					<h3 class="font-display text-headline text-h4">National Nonprofit</h3>
-					<p class="text-body text-body mt-2">Fundraising infrastructure and technology modernization for a 15-year-old organization across 29 states.</p>
-					<a href="/case-studies#national-nonprofit" class="text-accent-hover text-btn mt-4 inline-block underline-offset-4 hover:underline cursor-pointer">
-						Read more &rarr;
-					</a>
-				</article>
-
-				<article class="bg-surface p-6 lg:p-8 rounded">
-					<p class="font-display text-accent text-stat">0→1</p>
-					<p class="text-small text-body uppercase tracking-wider mt-1 mb-4">market-ready</p>
-					<h3 class="font-display text-headline text-h4">Off-Grid Education Startup</h3>
-					<p class="text-body text-body mt-2">Complete go-to-market strategy, brand positioning, and marketing infrastructure for a new entrant in a niche market.</p>
-					<a href="/case-studies#off-grid-education" class="text-accent-hover text-btn mt-4 inline-block underline-offset-4 hover:underline cursor-pointer">
-						Read more &rarr;
-					</a>
-				</article>
+				{selectedWork.map((work) => (
+					<article class="bg-surface p-6 lg:p-8 rounded flex flex-col">
+						<p class="text-small text-accent-hover uppercase tracking-wider mb-3">{work.type}</p>
+						<h3 class="font-display text-headline text-h4">{work.title}</h3>
+						<p class="text-body text-body mt-2 mb-4">{work.body}</p>
+						<a href={work.href} class="text-accent-hover text-btn mt-auto inline-block underline-offset-4 hover:underline cursor-pointer">
+							Read more<span class="sr-only"> about {work.title}</span> &rarr;
+						</a>
+					</article>
+				))}
 			</div>
+
+			<a href="/case-studies" class="text-accent-hover text-btn mt-8 inline-block underline-offset-4 hover:underline cursor-pointer">
+				{cta.work} &rarr;
+			</a>
 		</div>
 	</section>
 
-	<!-- CTA Block -->
-	<section class="bg-dark py-16 sm:py-20 lg:py-24">
-		<div class="max-w-6xl mx-auto px-5 sm:px-8 text-center">
-			<h2 class="font-display text-white text-h2 lg:text-[3rem] lg:leading-[1.1]">Let's talk.</h2>
-			<p class="text-body-lg text-body-light mt-4 max-w-xl mx-auto">30-minute call. No pitch, no pressure. Just a conversation about where you are, where you want to go, anything that's slowing you down, and how we might be able to help.</p>
-			<div class="mt-10 flex flex-wrap justify-center gap-4 items-center">
-				<a href="https://calendly.com/chris-ssgrowthadvisors/" target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block">
-					Book a Call
-				</a>
-				<a href="/contact" class="text-body-light text-btn hover:text-white transition-colors duration-150 cursor-pointer inline-block py-3.5">
-					Or send a message &rarr;
-				</a>
-			</div>
-		</div>
-	</section>
+	<!-- Thought leadership -->
+	<FeaturedInsight heading="Our perspective" />
+
+	<CtaBlock
+		heading="Let's talk."
+		body="30 minutes. No pitch, no pressure."
+	/>
 </BaseLayout>
 
 <style>

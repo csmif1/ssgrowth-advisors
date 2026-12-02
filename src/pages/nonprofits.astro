@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import StructuredData from '../components/StructuredData.astro'
+import CtaBlock from '../components/CtaBlock.astro'
+import { calendlyUrl, cta, workTypes } from '../data/site'
+
+const capabilities = [
+	{
+		title: 'Development & Fundraising Strategy',
+		items: [
+			'Fundraising strategy and planning',
+			'Donor segmentation and major gifts',
+			'Corporate partnerships, sponsorships and events',
+			'Development operations',
+		],
+	},
+	{
+		title: 'Board Engagement',
+		items: [
+			'Relationship mapping and strategic introductions',
+			'Engagement and activation',
+			'Reporting and accountability',
+		],
+	},
+	{
+		title: 'Technology & Donor Infrastructure',
+		items: [
+			'CRM strategy and Salesforce',
+			'Marketing automation',
+			'Donor data and systems integration',
+			'Reporting and analytics',
+		],
+	},
+	{
+		title: 'AI & Operational Efficiency',
+		items: [
+			'AI opportunity discovery',
+			'Workflow automation and internal tools',
+			'Research and knowledge management',
+			'Staff education and adoption',
+		],
+	},
+	{
+		title: 'Fractional Leadership & Strategic Initiatives',
+		items: [
+			'Executive advisory',
+			'Fractional development and operations leadership',
+			'Strategic plan implementation',
+		],
+	},
+]
+
+// Three ways to engage. No pricing is published anywhere on the site.
+const engagements = [
+	{
+		number: '01',
+		stage: 'Assess',
+		title: 'Nonprofit Growth & Operations Assessment',
+		body: 'A focused engagement to understand your organization, assess your existing fundraising and operational infrastructure, and identify where improvements can have the greatest impact.',
+		bestFor: 'Best suited for organizations evaluating their next stage of growth or looking to establish clearer priorities.',
+	},
+	{
+		number: '02',
+		stage: 'Implement',
+		title: 'Nonprofit Modernization Sprint',
+		body: 'A project-based engagement focused on addressing specific priorities across development, technology, board engagement or operations. We work alongside your team to implement the solution.',
+		bestFor: 'Best suited for organizations that know what needs to change but lack the internal resources to execute.',
+	},
+	{
+		number: '03',
+		stage: 'Partner',
+		title: 'Fractional Operating & Development Partner',
+		body: 'Ongoing strategic and hands-on support for nonprofit executives who need additional senior-level operating, development or technology expertise without hiring a full-time executive.',
+		bestFor: 'Best suited for organizations looking for an ongoing operating partner.',
+	},
+]
+---
+
+<BaseLayout
+	title="Nonprofit Growth & Operations Advisory | Start & Scale"
+	description="Nonprofit advisory services focused on fundraising strategy, board engagement, CRM, operational infrastructure and practical AI implementation."
+	canonical="/nonprofits"
+>
+	<StructuredData type="organization" />
+
+	<!-- Hero -->
+	<section class="bg-dark pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-48 lg:pb-28">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<p class="text-small text-accent uppercase tracking-widest mb-4">Nonprofit Growth & Operations</p>
+			<h1 class="font-display text-white text-h1 lg:text-[3.75rem] lg:leading-[1.05] max-w-4xl">
+				Build the organization behind the mission.
+			</h1>
+			<p class="text-body-lg text-body-light mt-6 max-w-2xl">
+				We work alongside nonprofit executives and leadership teams to strengthen fundraising, improve operations and build the systems needed to support their mission.
+			</p>
+			<div class="mt-10 flex flex-wrap gap-4 items-center">
+				<a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block">
+					{cta.discovery}<span class="sr-only"> (opens Calendly in a new tab)</span>
+				</a>
+				<a href="#capabilities" class="text-accent-muted text-btn hover:text-white transition-colors duration-150 cursor-pointer inline-block py-3.5">
+					Explore our capabilities &darr;
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Introduction -->
+	<section class="bg-background py-12 sm:py-16 lg:py-20" aria-labelledby="intro-heading">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+				<h2 id="intro-heading" class="lg:col-span-5 font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Same challenges, fewer resources</h2>
+				<div class="lg:col-span-7 space-y-4">
+					<p class="text-body-lg text-body">
+						Nonprofits face the same operational and commercial challenges as businesses, with fewer resources. We bring firsthand nonprofit executive experience, plus a background in commercial leadership, entrepreneurship and technology.
+					</p>
+					<p class="text-body text-body">
+						This practice draws on all three of our practice areas:
+						<a href="/services#revenue-gtm" class="text-accent-hover underline underline-offset-4 hover:no-underline">Revenue & Growth</a>,
+						<a href="/services#operations-systems" class="text-accent-hover underline underline-offset-4 hover:no-underline">Operations & Systems</a> and
+						<a href="/ai" class="text-accent-hover underline underline-offset-4 hover:no-underline">AI & Technology</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Core nonprofit capabilities -->
+	<section id="capabilities" class="bg-surface py-12 sm:py-16 lg:py-20" aria-labelledby="capabilities-heading">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<h2 id="capabilities-heading" class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Core nonprofit capabilities</h2>
+
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+				{capabilities.map((group) => (
+					<article class="bg-background p-6 lg:p-8 rounded">
+						<h3 class="font-display text-headline text-h4">{group.title}</h3>
+						<ul role="list" class="mt-4 space-y-2">
+							{group.items.map((item) => (
+								<li class="text-body text-body pl-4 border-l-2 border-accent">{item}</li>
+							))}
+						</ul>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Ways to work with us -->
+	<section id="ways-to-work" class="bg-dark py-12 sm:py-16 lg:py-20" aria-labelledby="ways-heading">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<h2 id="ways-heading" class="font-display text-white text-h2 lg:text-[3rem] lg:leading-[1.1]">Ways to work with us</h2>
+			<p class="text-body-lg text-body-light mt-4 max-w-2xl">
+				Three ways to engage. We stay through implementation, working alongside your leadership and staff.
+			</p>
+
+			<ol role="list" class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-10">
+				{engagements.map((engagement) => (
+					<li class="bg-dark-surface p-6 lg:p-8 rounded flex flex-col">
+						<p class="text-small text-accent uppercase tracking-widest"><span aria-hidden="true">{engagement.number} &middot; </span>{engagement.stage}</p>
+						<h3 class="font-display text-white text-h3 mt-3">{engagement.title}</h3>
+						<p class="text-body text-body-light mt-4 mb-6">{engagement.body}</p>
+						<p class="text-small text-body-light mt-auto pt-4 border-t border-white/15">{engagement.bestFor}</p>
+					</li>
+				))}
+			</ol>
+
+			<a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="bg-accent-hover text-white text-btn px-7 py-3.5 rounded hover:brightness-90 transition duration-150 cursor-pointer inline-block mt-10">
+				{cta.discovery}<span class="sr-only"> (opens Calendly in a new tab)</span>
+			</a>
+		</div>
+	</section>
+
+	<!-- Relevant operating experience -->
+	<section class="bg-surface py-12 sm:py-16 lg:py-20" aria-labelledby="experience-heading">
+		<div class="max-w-6xl mx-auto px-5 sm:px-8">
+			<h2 id="experience-heading" class="font-display text-headline text-h2 lg:text-[3rem] lg:leading-[1.1]">Relevant operating experience</h2>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+				<article class="bg-background p-6 lg:p-8 rounded flex flex-col">
+					<p class="text-small text-accent-hover uppercase tracking-wider mb-3">{workTypes.current}</p>
+					<h3 class="font-display text-headline text-h4">Chief Advancement Officer, Thomas E. Smith Foundation</h3>
+					<p class="text-body text-body mt-2 mb-4">
+						Chris Smith, our founder, is Chief Advancement Officer of the Thomas E. Smith Foundation, a national nonprofit, where he leads development operations, CRM and marketing infrastructure, and board engagement.
+					</p>
+					<a href="/case-studies#national-nonprofit" class="text-accent-hover text-btn mt-auto inline-block underline-offset-4 hover:underline cursor-pointer">
+						Read about this operating experience &rarr;
+					</a>
+				</article>
+
+				<article class="bg-background p-6 lg:p-8 rounded flex flex-col">
+					<p class="text-small text-accent-hover uppercase tracking-wider mb-3">{workTypes.client}</p>
+					<h3 class="font-display text-headline text-h4">Community nonprofit</h3>
+					<p class="text-body text-body mt-2 mb-4">
+						We rebuilt a volunteer-powered organization's website around its refreshed brand and wrote its search, donor and volunteer communications strategies.
+					</p>
+					<a href="/case-studies#community-nonprofit" class="text-accent-hover text-btn mt-auto inline-block underline-offset-4 hover:underline cursor-pointer">
+						Read the case study &rarr;
+					</a>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<CtaBlock
+		heading="Let's talk about your organization."
+		body="Tell us about your mission and what you're looking to accomplish."
+	/>
+</BaseLayout>

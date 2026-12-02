@@ -1,4 +1,7 @@
 ---
+import { practices, nonprofitOffering } from '../data/practices'
+import { linkedinUrl } from '../data/site'
+
 export interface Props {
   type?: 'organization' | 'blog'
   blogTitle?: string
@@ -27,10 +30,11 @@ const organizationSchema = {
   "name": "Start & Scale",
   "url": siteUrl,
   "logo": `${siteUrl}/logo.png`,
-  "description": "Revenue, brand, communications, operations, fundraising, and AI advisory for founder-led startups, SMBs, and nonprofits. We build what we recommend.",
+  "image": `${siteUrl}/og-image.png`,
+  "description": "Start & Scale works alongside founders, business owners and leadership teams to grow revenue, improve operations and implement practical AI and technology solutions.",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Marblehead",
+    "addressLocality": "Greater Boston",
     "addressRegion": "MA",
     "addressCountry": "US"
   },
@@ -39,7 +43,8 @@ const organizationSchema = {
     "name": "Chris Smith",
     "jobTitle": "Founder & Operating Partner",
     "url": `${siteUrl}/about`,
-    "description": "15+ years in founder-led, high-velocity environments — WeWork, CloudKitchens, Apple. Revenue strategy, operations, and AI advisory for scaling companies.",
+    "sameAs": [linkedinUrl],
+    "description": "Founder of Start & Scale. 15+ years of operating experience in enterprise sales, commercial leadership and business operations, including roles at WeWork, CloudKitchens and Apple. Chief Advancement Officer of the Thomas E. Smith Foundation.",
     "alumniOf": [
       {
         "@type": "Organization",
@@ -59,13 +64,7 @@ const organizationSchema = {
     "@type": "Country",
     "name": "United States"
   },
-  "serviceType": [
-    "Revenue & GTM",
-    "Brand & Communications",
-    "Operations & Systems",
-    "Fundraising & Investor Readiness",
-    "AI & Technology"
-  ]
+  "serviceType": [...practices.map((practice) => practice.name), nonprofitOffering.name]
 }
 
 const blogSchema = blogTitle ? {
@@ -79,7 +78,8 @@ const blogSchema = blogTitle ? {
   "author": {
     "@type": "Person",
     "name": blogAuthor,
-    "url": `${siteUrl}/about`
+    "url": `${siteUrl}/about`,
+    ...(blogAuthor === 'Chris Smith' ? { "sameAs": [linkedinUrl] } : {})
   },
   "publisher": {
     "@type": "Organization",
